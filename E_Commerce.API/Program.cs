@@ -1,10 +1,11 @@
 using E_Commerce.Infrastructure;
+using System.Threading.Tasks;
 
 namespace E_Commerce.API
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +20,8 @@ namespace E_Commerce.API
             builder.Services.AddInfrastructureServices(builder.Configuration);
 
             var app = builder.Build();
+            //entities
+            await app.SeedAndMigrateAsync();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
