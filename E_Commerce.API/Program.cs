@@ -1,4 +1,5 @@
 using E_Commerce.Infrastructure;
+using E_Commerce.Application;
 using System.Threading.Tasks;
 
 namespace E_Commerce.API
@@ -18,6 +19,7 @@ namespace E_Commerce.API
 
             //add services
             builder.Services.AddInfrastructureServices(builder.Configuration);
+            builder.Services.AddApplicationServices();
 
             var app = builder.Build();
             //entities
