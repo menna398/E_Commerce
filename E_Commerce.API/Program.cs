@@ -1,6 +1,8 @@
 using E_Commerce.Infrastructure;
 using E_Commerce.Application;
 using System.Threading.Tasks;
+using E_Commerce.Application.Profiles;
+using Microsoft.Extensions.FileProviders;
 
 namespace E_Commerce.API
 {
@@ -20,6 +22,7 @@ namespace E_Commerce.API
             //add services
             builder.Services.AddInfrastructureServices(builder.Configuration);
             builder.Services.AddApplicationServices();
+            builder.Services.Configure<UrlSettings>(builder.Configuration.GetSection("UrlSettings"));
 
             var app = builder.Build();
             //entities
@@ -31,6 +34,13 @@ namespace E_Commerce.API
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+
+            //for files 
+            app.UseStaticFiles(new StaticFileOptions()
+            {
+                FileProvider = new PhysicalFileProvider(Path.Combine(builder.Environment.ContentRootPath, "Files")),
+                RequestPath ="/Files"
+            });
 
             app.UseHttpsRedirection();
 
